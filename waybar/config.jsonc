@@ -18,7 +18,7 @@
         "pulseaudio#microphone",
         "backlight",
         "temperature#cpu",
-        "temperature#gpu",
+        "custom/gpu-temperature",
         "cpu",
         "memory",
         "disk",
@@ -136,12 +136,12 @@
         "format": " {temperatureC}°C",
         "tooltip-format": "CPU {temperatureC}°C"
     },
-    "temperature#gpu": {
-        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:03.1/0000:09:00.0/0000:0a:00.0/0000:0b:00.0/hwmon",
-        "input-filename": "temp1_input",
-        "critical-threshold": 80,
-        "format": "󰢮 {temperatureC}°C",
-        "tooltip-format": "GPU {temperatureC}°C"
+    "custom/gpu-temperature": {
+        "exec": "$HOME/.dotfiles/scripts/waybar-gpu-temperature.py",
+        "return-type": "json",
+        "format": "{text}",
+        "interval": 2,
+        "tooltip": true
     },
     "backlight": {
         "format": "{icon} {percent}%",

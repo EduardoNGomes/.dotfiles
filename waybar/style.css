@@ -38,6 +38,7 @@ button {
 }
 
 #custom-calendar,
+#custom-gpu-temperature,
 #battery,
 #cpu,
 #memory,
@@ -147,7 +148,8 @@ tooltip label {
     color: @yellow;
 }
 
-#temperature.gpu {
+#temperature.gpu,
+#custom-gpu-temperature {
     color: @green;
 }
 

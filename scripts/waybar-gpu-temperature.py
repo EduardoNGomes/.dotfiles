@@ -29,9 +29,9 @@ def read_gpu_temperatures():
 def main():
     temperatures = read_gpu_temperatures()
     labels = {
-        "edge": "GPU (borda)",
-        "junction": "GPU (ponto mais quente)",
-        "mem": "Memória da GPU",
+        "edge": "GPU (edge)",
+        "junction": "GPU (hotspot)",
+        "mem": "GPU memory",
     }
     lines = [
         f"{labels.get(name, name)}: {value:.0f}°C"
@@ -40,7 +40,7 @@ def main():
     edge = temperatures.get("edge")
     result = {
         "text": f"󰢮 {edge:.0f}°C" if edge is not None else "󰢮 N/A",
-        "tooltip": "\n".join(lines) if lines else "Sensores da GPU indisponíveis",
+        "tooltip": "\n".join(lines) if lines else "GPU sensors unavailable",
         "class": "gpu",
     }
     print(json.dumps(result, ensure_ascii=False))

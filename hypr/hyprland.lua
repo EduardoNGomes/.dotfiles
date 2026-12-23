@@ -43,6 +43,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd(home .. "/.dotfiles/scripts/wallpaper.sh")
+    hl.exec_cmd("openrgb --mode static --color 0000FF")
     hl.exec_cmd("vicinae server")
 end)
 

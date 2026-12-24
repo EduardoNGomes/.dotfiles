@@ -204,6 +204,28 @@ end
 
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + CTRL + Space", function()
+    local occupied = {}
+    for _, workspace in ipairs(hl.get_workspaces()) do
+        if workspace.id and workspace.id > 0 and workspace.windows > 0 then
+            occupied[#occupied + 1] = workspace.id
+        end
+    end
+    table.sort(occupied)
+
+    -- Free each lower workspace before using it as a destination.
+    for target, source in ipairs(occupied) do
+        if source ~= target then
+            for _, window in ipairs(hl.get_workspace_windows(source)) do
+                hl.dispatch(hl.dsp.window.move({
+                    window = window,
+                    workspace = target,
+                    follow = false,
+                }))
+            end
+        end
+    end
+end)
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))

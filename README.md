@@ -111,6 +111,7 @@ Back up or remove an existing destination before creating a symlink.
 | `Super + Shift + H/J/K/L` | Move the active window |
 | `Super + 1..0` | Switch workspace |
 | `Super + Shift + 1..0` | Move a window to a workspace |
+| `Super + Ctrl + Space` | Compact occupied workspaces into consecutive numbers starting at 1 |
 | `Print` | Toggle the Flameshot capture UI |
 | `Super + Shift + W` | Start random wallpaper rotation |
 | `Super + Ctrl + W` | Choose a wallpaper with Vicinae |

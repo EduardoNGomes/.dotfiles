@@ -18,9 +18,11 @@ hl.monitor({
 
 hl.monitor({
     output = "HDMI-A-1",
-    mode = "1920x1080@144.00Hz",
+    mode = "1920x1080@60",
     position = "auto",
     scale = 1,
+    bitdepth = 10,
+    cm = "hdr",
 })
 
 -- Environment
@@ -257,6 +259,12 @@ hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
 
 -- Window and layer rules
+hl.window_rule({
+    name = "android-emulator-float",
+    match = { class = "^Emulator$" },
+    float = true,
+})
+
 hl.window_rule({
     name = "suppress-maximize-events",
     match = { class = ".*" },
